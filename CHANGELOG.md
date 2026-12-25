@@ -4,6 +4,7 @@
 
 - **Self Effects no longer applies every option when an item offers a choice.** One 2024 Potion of Resistance gave all ten resistances, and Fire Shield gave both cold and fire. The rule applied every effect listed on the activity. An item with several effects now keeps its Apply Effect button so the player picks, except Mirror Image, a monk's Focus Point uses of Patient Defense and Step of the Wind, and the Cloaker's Phantasms, which give all of theirs at once.
 - **Branding Smite cast with a higher slot applies that level's effect.** It always applied the 2nd-level one. The rule now uses dnd5e's own filter for which effects belong to the level cast.
+- Verified on Foundry 14.371 with dnd5e 6.1.2: Critical Dice, Max Healing, Roll to Bonus, Effect Names, Expire Effects, Auras, Self Effects, Effects Panel and Repair Imported Items from the GM's client, and Roll to Bonus, Auras, Self Effects and Effects Panel from a player's.
 
 ## 1.0.2
 

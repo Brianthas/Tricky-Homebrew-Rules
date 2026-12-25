@@ -521,7 +521,7 @@ Foundry stores the repair but cannot update an item that failed to load in the o
 ## Requirements
 
 - Foundry VTT v13 or v14
-- dnd5e system 4.0.0+ (verified against 5.3.3 on Foundry 13 and 6.0.6 on Foundry 14)
+- dnd5e system 4.0.0+ (verified against 5.3.3 on Foundry 13 and 6.1.2 on Foundry 14)
 - [libWrapper](https://github.com/ruipin/fvtt-lib-wrapper)
 
 ## Tests
