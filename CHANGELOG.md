@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.3
+
+- **Self Effects no longer applies every option when an item offers a choice.** One 2024 Potion of Resistance gave all ten resistances, and Fire Shield gave both cold and fire. The rule applied every effect listed on the activity. An item with several effects now keeps its Apply Effect button so the player picks, except Mirror Image, a monk's Focus Point uses of Patient Defense and Step of the Wind, and the Cloaker's Phantasms, which give all of theirs at once.
+- **Branding Smite cast with a higher slot applies that level's effect.** It always applied the 2nd-level one. The rule now uses dnd5e's own filter for which effects belong to the level cast.
+
 ## 1.0.2
 
 - **Expire Effects removes effects that last until someone's turn.** Shield, Guiding Bolt, Vicious Mockery and the rest of dnd5e's 18 effects whose duration is "until the start (or end) of a turn" carry no number of rounds, and the rule required one. Foundry switched them off on time and they stayed on the actor until the combatant left combat. The rule now acts on Foundry's own verdict: an effect Foundry has stored as expired, and still reports as expired, is removed. Numeric durations behave as before, and an effect with no duration is never touched.

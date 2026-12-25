@@ -343,6 +343,16 @@ A range of **Self** is where a self spell says so, but it is not enough on its o
 
 Anything that reaches another creature keeps its button and its choice of target.
 
+The effect has to be linked to the spell in dnd5e. The 2024 Blur in dnd5e 6.1.2 links none, so nothing is applied. The 2014 Blur works.
+
+### When there is a choice
+
+An item with several effects is usually offering one of them: a Potion of Resistance has ten, Fire Shield has a warm and a chill shield. Nothing is applied for those. The card keeps its Apply Effect button, with the first effect ticked; click another to pick it instead, or shift-click to tick more than one.
+
+Three give all their effects at once and are applied without asking: Mirror Image's duplicates, a monk's Focus Point uses of Patient Defense and Step of the Wind, and the Cloaker's Phantasms. dnd5e's data does not say which kind an item is, so these are listed by name. Any other item that gives several effects together needs the button.
+
+Effects meant for a different spell level, such as Branding Smite's, are left out before counting.
+
 Emanations are centred on the caster but reach other creatures. The Auras rule spreads them from the caster's own copy, so including them is the default. A setting narrows it to spells that affect nobody else at all, for a game not using auras.
 
 ### It applies effects the way dnd5e does

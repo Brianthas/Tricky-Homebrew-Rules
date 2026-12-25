@@ -8,7 +8,7 @@ const { isExpired } = await import("../scripts/rules/expire-effects.mjs");
 const { formatBonus, shouldOfferBonus } = await import("../scripts/rules/roll-to-bonus.mjs");
 const { nameFromItem, resolveSourceItem, sourceOriginFor } = await import("../scripts/rules/source-named-effects.mjs");
 const { isRunning } = await import("../scripts/rules/effects-panel.mjs");
-const { appliesToCasterOnly } = await import("../scripts/rules/self-effects.mjs");
+const { appliesToCasterOnly, effectsToApply } = await import("../scripts/rules/self-effects.mjs");
 
 const MODULE_ID = "tricky-homebrew-rules";
 
@@ -396,5 +396,48 @@ describe("appliesToCasterOnly", () => {
   test("nothing at all does not throw", () => {
     assert.equal(appliesToCasterOnly(null), false);
     assert.equal(appliesToCasterOnly({}), false);
+  });
+});
+
+describe("effectsToApply", () => {
+  const names = async activity => (await effectsToApply(activity)).map(e => e.name);
+  const effect = (name, type = "base") => ({ name, type });
+
+  /** dnd5e 6: the level filter is a method returning a promise. */
+  const v6 = (identifier, effects) => ({ item: { identifier }, getApplicableEffects: async () => effects });
+
+  test("one effect is applied", async () => {
+    assert.deepEqual(await names(v6("shield", [effect("Imperceptible Barrier")])), ["Imperceptible Barrier"]);
+  });
+
+  test("a choice of effects is left to the card's button", async () => {
+    // One potion gave all ten resistances, and Fire Shield both of its shields.
+    assert.deepEqual(await names(v6("potion-of-resistance", [effect("Acid Resistance"), effect("Cold Resistance")])), []);
+    assert.deepEqual(await names(v6("fire-shield", [effect("Warm Shield"), effect("Chill Shield")])), []);
+  });
+
+  test("an item that gives all its effects at once still does", async () => {
+    assert.deepEqual(await names(v6("mirror-image", [effect("A"), effect("B"), effect("C")])), ["A", "B", "C"]);
+    assert.deepEqual(await names(v6("monks-focus", [effect("Disengaged"), effect("Dodging")])), ["Disengaged", "Dodging"]);
+  });
+
+  test("an enchantment is neither applied nor counted as a choice", async () => {
+    assert.deepEqual(await names(v6("x", [effect("Blade", "enchantment")])), []);
+    assert.deepEqual(await names(v6("x", [effect("Blade", "enchantment"), effect("Buff")])), ["Buff"]);
+  });
+
+  test("before dnd5e 6 the level filter is a getter holding the effects", async () => {
+    // Branding Smite lists eight effects, one per level; the getter returns the one for this cast.
+    const smite = {
+      item: { identifier: "branding-smite" },
+      effects: [{ effect: effect("2nd Level") }, { effect: effect("3rd Level") }],
+      applicableEffects: [effect("3rd Level")]
+    };
+    assert.deepEqual(await names(smite), ["3rd Level"]);
+  });
+
+  test("an activity with no effects applies nothing", async () => {
+    // dnd5e returns null from both when the activity type has no effects field.
+    assert.deepEqual(await names({ item: {}, getApplicableEffects: () => null, applicableEffects: null }), []);
   });
 });

@@ -31,6 +31,17 @@ const RESOLVES_AGAINST_ANOTHER = new Set(["attack", "check", "damage", "save"]);
  */
 const EMANATION = "radius";
 
+/**
+ * Items, by dnd5e identifier, that give every one of their effects at once: Mirror Image's three
+ * duplicates, the Cloaker's three phantasms, and the Disengage plus Dodge or Dash a monk gets for a
+ * Focus Point.
+ *
+ * Any other item with several effects is offering a choice, such as a Potion of Resistance. The
+ * data does not record which it is: Monk's Focus and Revelation in Flesh both hold effects with no
+ * changes, and only one of them is a choice.
+ */
+const ALL_AT_ONCE = new Set(["mirror-image", "monks-focus", "phantasms"]);
+
 /* -------------------------------------------- */
 /*  Rule Definition                             */
 /* -------------------------------------------- */
@@ -114,21 +125,28 @@ async function onUsageMessage(activity, card) {
     if (!actor) return;
     if (!game.user.isGM && !actor.isOwner) return;
 
-    for (const entry of activity.effects ?? []) {
-      // dnd5e 6 resolves an activity's effect with `getEffect()`, which returns a Promise when the
-      // entry references the effect by UUID. The `effect` getter it replaces returns the same thing
-      // and is removed in dnd5e 6.2. Older versions have only `effect`.
-      const effect = typeof entry?.getEffect === "function" ? await entry.getEffect() : entry?.effect;
-      if (!effect) continue;
-
-      // Enchantments modify an item rather than buffing a creature, so they are never a self buff.
-      if (effect.type === "enchantment") continue;
-
-      await applyToCaster(effect, actor, card);
-    }
+    for (const effect of await effectsToApply(activity)) await applyToCaster(effect, actor, card);
   } catch (err) {
     console.error(`${MODULE_ID} | Failed to apply a self-targeted effect automatically.`, err);
   }
+}
+
+/**
+ * The effects to put on the caster without asking. None when the caster has to choose between them.
+ *
+ * @param {object} activity
+ * @returns {Promise<object[]>}
+ */
+export async function effectsToApply(activity) {
+  // Both leave out effects meant for another spell level. dnd5e 6 has `getApplicableEffects()`;
+  // before it, `applicableEffects` holds the effects themselves.
+  const applicable = (await activity.getApplicableEffects?.()) ?? activity.applicableEffects ?? [];
+
+  // Enchantments modify an item rather than buffing a creature, so they are never a self buff.
+  const effects = applicable.filter(effect => effect.type !== "enchantment");
+
+  if ((effects.length > 1) && !ALL_AT_ONCE.has(activity.item?.identifier)) return [];
+  return effects;
 }
 
 /**
