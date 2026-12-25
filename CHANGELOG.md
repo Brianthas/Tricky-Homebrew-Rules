@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.4
+
+- The manifest names Foundry 14.371 as the verified version. The checks are listed under 1.0.3. No module code changed.
+
 ## 1.0.3
 
 - **Self Effects no longer applies every option when an item offers a choice.** One 2024 Potion of Resistance gave all ten resistances, and Fire Shield gave both cold and fire. The rule applied every effect listed on the activity. An item with several effects now keeps its Apply Effect button so the player picks, except Mirror Image, a monk's Focus Point uses of Patient Defense and Step of the Wind, and the Cloaker's Phantasms, which give all of theirs at once.
